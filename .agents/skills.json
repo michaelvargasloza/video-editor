@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "path": "skills/hyperframes/skills",
+      "exclude": [".claude-plugin", "community"]
+    },
+    {
+      "path": "skills/threejs-skills/skills"
+    },
+    {
+      "path": "skills/cinematic-skills/skills"
+    },
+    {
+      "path": "skills/anthropic-skills/skills",
+      "include_only": ["webapp-testing"]
+    }
+  ]
+}

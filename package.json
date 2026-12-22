@@ -1,0 +1,17 @@
+{
+  "name": "video-editor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi-project AI video editor workspace powered by Google Antigravity and HyperFrames",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "check-skills": "node scripts/check-skills.mjs",
+    "setup:skills": "node scripts/check-skills.mjs --install",
+    "new:project": "node scripts/create-project.mjs",
+    "test": "node --test \"scripts/**/*.test.mjs\"",
+    "postinstall": "node scripts/check-skills.mjs --warn-only"
+  }
+}

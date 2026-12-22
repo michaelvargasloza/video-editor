@@ -1,0 +1,36 @@
+{
+  "skills": [
+    {
+      "name": "hyperframes",
+      "description": "HyperFrames: framework open-source HTML-a-video y skills para agentes (HeyGen)",
+      "repo": "https://github.com/heygen-com/hyperframes.git",
+      "targetDir": "skills/hyperframes",
+      "verifyPath": "skills/hyperframes/skills/hyperframes/SKILL.md",
+      "required": true
+    },
+    {
+      "name": "threejs-skills",
+      "description": "Three.js Skills: colección modular para gráficos 3D, shaders, iluminación, animación y postprocesado",
+      "repo": "https://github.com/CloudAI-X/threejs-skills.git",
+      "targetDir": "skills/threejs-skills",
+      "verifyPath": "skills/threejs-skills/skills/threejs-fundamentals/SKILL.md",
+      "required": true
+    },
+    {
+      "name": "cinematic-skills",
+      "description": "Cinematic Skills: dirección de cámara, planos cinematográficos (shot-director) y still-to-film",
+      "repo": "https://github.com/AustinZ21/cinematic-skills.git",
+      "targetDir": "skills/cinematic-skills",
+      "verifyPath": "skills/cinematic-skills/skills/shot-director/SKILL.md",
+      "required": true
+    },
+    {
+      "name": "webapp-testing",
+      "description": "Web App Testing (Anthropic Skills): pruebas y verificación visual/funcional de aplicaciones web locales",
+      "repo": "https://github.com/anthropics/skills.git",
+      "targetDir": "skills/anthropic-skills",
+      "verifyPath": "skills/anthropic-skills/skills/webapp-testing/SKILL.md",
+      "required": true
+    }
+  ]
+}
