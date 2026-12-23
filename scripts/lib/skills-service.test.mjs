@@ -5,10 +5,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
   checkNodeVersion,
+  checkParakeetModel,
   evaluateSkills,
+  installParakeetModel,
   installSkill,
   isSkillInstalled,
   loadSkillsManifest,
+  parseParakeetModelStatus,
 } from './skills-service.mjs';
 
 describe('skills-service', () => {
@@ -169,6 +172,66 @@ describe('skills-service', () => {
       // Assert
       assert.equal(outcome.isInstalled, false);
       assert.equal(outcome.status, 'non_empty_target');
+    });
+  });
+
+  describe('Parakeet model verification', () => {
+    it('should parse installed parakeet status even when npm prints leading warnings', () => {
+      // Arrange
+      const rawOutput = [
+        'npm warn exec The following package was not found',
+        JSON.stringify({
+          ok: true,
+          models: [
+            {
+              engine: 'parakeet',
+              model: 'parakeet-tdt-0.6b-v3',
+              installed: true,
+              runner: 'sherpa',
+              path: 'C:\\Users\\demo\\.cache\\hyperframes\\parakeet\\parakeet-tdt-0.6b-v3-int8',
+            },
+          ],
+        }),
+      ].join('\n');
+
+      // Act
+      const status = parseParakeetModelStatus(rawOutput);
+
+      // Assert
+      assert.equal(status.isInstalled, true);
+      assert.equal(status.model, 'parakeet-tdt-0.6b-v3');
+      assert.equal(status.runner, 'sherpa');
+      assert.equal(status.error, null);
+    });
+
+    it('should report parakeet as not installed when installed flag is false', () => {
+      // Arrange
+      const mockSpawn = () => ({
+        status: 0,
+        stdout: JSON.stringify({
+          ok: true,
+          models: [{ engine: 'parakeet', model: 'parakeet-tdt-0.6b-v3', installed: false }],
+        }),
+      });
+
+      // Act
+      const status = checkParakeetModel(mockSpawn);
+
+      // Assert
+      assert.equal(status.isInstalled, false);
+      assert.equal(status.error, null);
+    });
+
+    it('should report installation failure cleanly when hyperframes install exits non-zero', () => {
+      // Arrange
+      const mockSpawn = () => ({ status: 1 });
+
+      // Act
+      const outcome = installParakeetModel(mockSpawn);
+
+      // Assert
+      assert.equal(outcome.isInstalled, false);
+      assert.match(outcome.message, /Failed to install/);
     });
   });
 });

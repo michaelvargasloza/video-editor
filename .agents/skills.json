@@ -13,6 +13,9 @@
     {
       "path": "skills/anthropic-skills/skills",
       "include_only": ["webapp-testing"]
+    },
+    {
+      "path": "skills/efectos-converzzo/plugins/efectos-converzzo/skills"
     }
   ]
 }

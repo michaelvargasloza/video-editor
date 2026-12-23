@@ -10,6 +10,7 @@ El contenido de esta carpeta está **ignorado por Git** (`.gitignore`) para evit
 | **Three.js Skills** | `skills/threejs-skills` | https://github.com/CloudAI-X/threejs-skills.git |
 | **Cinematic Skills** | `skills/cinematic-skills` | https://github.com/AustinZ21/cinematic-skills.git |
 | **Web App Testing** | `skills/anthropic-skills` | https://github.com/anthropics/skills.git |
+| **Efectos Converzzo** | `skills/efectos-converzzo` | https://github.com/productoraudiovisual-droid/efectos-converzzo.git |
 
 ## ¿Clonaste el proyecto en otra PC?
 

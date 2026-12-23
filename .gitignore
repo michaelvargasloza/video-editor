@@ -39,17 +39,10 @@ venv/
 *.log
 
 # ==============================================================================
-# Heavy reference media inside per-project references/ folders
-# (Keep notes/READMEs/URLs tracked, ignore large video/audio binaries)
+# Individual video projects (kept strictly local, never committed to GitHub)
 # ==============================================================================
-projects/**/references/*.mp4
-projects/**/references/*.mov
-projects/**/references/*.mkv
-projects/**/references/*.webm
-projects/**/references/*.avi
-projects/**/references/*.wav
-projects/**/references/*.flac
-projects/**/references/*.zip
+projects/*
+!projects/README.md
 
 # ==============================================================================
 # Environment files & OS / IDE artifacts

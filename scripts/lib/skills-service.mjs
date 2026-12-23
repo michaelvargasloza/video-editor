@@ -151,3 +151,110 @@ export function evaluateSkills(rootDir, skills, options = {}) {
 
   return results;
 }
+
+export function parseParakeetModelStatus(rawOutput) {
+  const text = String(rawOutput || '').trim();
+  if (!text) {
+    return {
+      isInstalled: false,
+      model: 'parakeet-tdt-0.6b-v3',
+      runner: null,
+      path: null,
+      error: 'Empty output from hyperframes models list.',
+    };
+  }
+
+  const lines = text.split(/\r?\n/);
+  const jsonLine = [...lines].reverse().find((line) => line.trim().startsWith('{')) || text;
+
+  let parsed;
+  try {
+    parsed = JSON.parse(jsonLine);
+  } catch (error) {
+    return {
+      isInstalled: false,
+      model: 'parakeet-tdt-0.6b-v3',
+      runner: null,
+      path: null,
+      error: `Failed to parse hyperframes models output: ${error.message}`,
+    };
+  }
+
+  const parakeetEntry = Array.isArray(parsed?.models)
+    ? parsed.models.find((entry) => entry?.engine === 'parakeet')
+    : null;
+
+  if (!parakeetEntry) {
+    return {
+      isInstalled: false,
+      model: 'parakeet-tdt-0.6b-v3',
+      runner: null,
+      path: null,
+      error: 'Parakeet entry not found in hyperframes models list.',
+    };
+  }
+
+  return {
+    isInstalled: Boolean(parakeetEntry.installed),
+    model: parakeetEntry.model || 'parakeet-tdt-0.6b-v3',
+    runner: parakeetEntry.runner || null,
+    path: parakeetEntry.path || null,
+    error: null,
+  };
+}
+
+function runNpxHyperframes(hyperframesArgs, options, spawnFn = spawnSync) {
+  if (process.platform === 'win32') {
+    const comSpec = process.env.ComSpec || 'cmd.exe';
+    const commandString = ['npx', '--yes', 'hyperframes', ...hyperframesArgs].join(' ');
+    return spawnFn(comSpec, ['/d', '/s', '/c', commandString], {
+      ...options,
+      windowsHide: true,
+    });
+  }
+
+  return spawnFn('npx', ['--yes', 'hyperframes', ...hyperframesArgs], {
+    ...options,
+    windowsHide: true,
+  });
+}
+
+export function checkParakeetModel(spawnFn = spawnSync) {
+  const result = runNpxHyperframes(
+    ['models', 'list', '--json'],
+    { encoding: 'utf8' },
+    spawnFn,
+  );
+
+  if (result.error || result.status !== 0) {
+    return {
+      isInstalled: false,
+      model: 'parakeet-tdt-0.6b-v3',
+      runner: null,
+      path: null,
+      error: result.error?.message || (result.stderr || '').trim() || 'Could not run hyperframes models list.',
+    };
+  }
+
+  return parseParakeetModelStatus(result.stdout);
+}
+
+export function installParakeetModel(spawnFn = spawnSync) {
+  const result = runNpxHyperframes(
+    ['models', 'install', 'parakeet'],
+    { stdio: 'inherit' },
+    spawnFn,
+  );
+
+  if (result.error || result.status !== 0) {
+    return {
+      isInstalled: false,
+      message: 'Failed to install HyperFrames Parakeet model.',
+    };
+  }
+
+  return {
+    isInstalled: true,
+    message: 'Installed HyperFrames Parakeet model.',
+  };
+}

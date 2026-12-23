@@ -31,6 +31,14 @@
       "targetDir": "skills/anthropic-skills",
       "verifyPath": "skills/anthropic-skills/skills/webapp-testing/SKILL.md",
       "required": true
+    },
+    {
+      "name": "efectos-converzzo",
+      "description": "Efectos Converzzo: pack de efectos de video, cámara, color, transiciones, tracking, sonido y motion graphics",
+      "repo": "https://github.com/productoraudiovisual-droid/efectos-converzzo.git",
+      "targetDir": "skills/efectos-converzzo",
+      "verifyPath": "skills/efectos-converzzo/plugins/efectos-converzzo/skills/efectos-converzzo/SKILL.md",
+      "required": true
     }
   ]
 }
